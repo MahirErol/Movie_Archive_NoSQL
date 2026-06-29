@@ -31,8 +31,8 @@ Spring Boot ve MongoDB ile geliştirilmiş web tabanlı dizi/film izleme, değer
 1. Projeyi klonlayın:
 
 ```bash
-git clone https://github.com/KULLANICI_ADIN/dizi-film-nosql.git
-cd dizi-film-nosql
+git clone https://github.com/MahirErol/Movie_Archive_NoSQL.git
+cd Movie_Archive_NoSQL
 ```
 
 2. Veritabanı bağlantısı — iki seçenek:
