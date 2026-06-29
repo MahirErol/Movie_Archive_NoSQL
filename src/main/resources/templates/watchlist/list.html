@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('İzleme Listem')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">📺 İzleme Listem</h1>
+        <span class="badge bg-primary" th:text="${#lists.size(watchlist)} + ' içerik'">0 içerik</span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(watchlist)}" class="text-center py-5">
+        <div class="text-muted mb-3">
+            <i class="bi bi-collection-play" style="font-size: 3rem;"></i>
+        </div>
+        <h5 class="text-muted">İzleme listeniz boş</h5>
+        <p class="text-muted">İzlemek istediğiniz filmleri ve dizileri ekleyin</p>
+        <a th:href="@{/contents}" class="btn btn-primary">
+            <i class="bi bi-search"></i> İçerikleri Keşfet
+        </a>
+    </div>
+
+    <div th:if="${!#lists.isEmpty(watchlist)}" class="row g-3">
+        <div th:each="item : ${watchlist}" class="col-lg-6 col-xl-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="card-title mb-0">
+                            <a th:href="@{'/contents/' + ${item.contentId}}" 
+                               class="text-decoration-none fw-bold">
+                                <span th:text="${item.contentTitle != null ? item.contentTitle : 'İçerik #' + item.contentId}">Film Adı</span>
+                            </a>
+                        </h6>
+                        <span class="badge" 
+                              th:classappend="${item.status == 'COMPLETED'} ? 'bg-success' : 
+                                           (${item.status == 'WATCHING'} ? 'bg-warning' : 'bg-secondary')"
+                              th:text="${item.status == 'COMPLETED'} ? 'İzlendi' : 
+                                          (${item.status == 'WATCHING'} ? 'İzleniyor' : 'İzlenecek')">
+                            İzlenecek
+                        </span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-clock"></i> 
+                            <span th:text="${item.createdAt != null} ? 
+                                   ${#temporals.format(item.createdAt, 'dd.MM.yyyy')} : 'Yakında'">
+                                Yakında
+                            </span>
+                        </small>
+                        
+                        <div class="btn-group btn-group-sm">
+                            <button type="button" class="btn btn-outline-primary dropdown-toggle" 
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <form th:action="@{'/watchlist/update/' + ${item.id}}" method="post" class="m-0">
+                                        <input type="hidden" name="status" value="PLAN_TO_WATCH">
+                                        <button type="submit" class="dropdown-item">
+                                            📝 İzlenecek
+                                        </button>
+                                    </form>
+                                </li>
+                                <li>
+                                    <form th:action="@{'/watchlist/update/' + ${item.id}}" method="post" class="m-0">
+                                        <input type="hidden" name="status" value="WATCHING">
+                                        <button type="submit" class="dropdown-item">
+                                            ▶️ İzleniyor
+                                        </button>
+                                    </form>
+                                </li>
+                                <li>
+                                    <form th:action="@{'/watchlist/update/' + ${item.id}}" method="post" class="m-0">
+                                        <input type="hidden" name="status" value="COMPLETED">
+                                        <button type="submit" class="dropdown-item">
+                                            ✅ İzlendi
+                                        </button>
+                                    </form>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form th:action="@{'/watchlist/remove/' + ${item.id}}" method="post" class="m-0">
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            🗑️ Listeden Çıkar
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

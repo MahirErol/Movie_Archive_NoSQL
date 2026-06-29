@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Profilim')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container my-4">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <div class="avatar bg-primary text-light rounded-circle d-inline-flex
+                                align-items-center justify-content-center mb-3"
+                         style="width:80px;height:80px;">
+                        <span class="fs-3" th:text="${#strings.substring(user.username,0,1).toUpperCase()}">U</span>
+                    </div>
+                    <h2 class="h5 mb-1" th:text="${user.username}">kullanici</h2>
+                    <p class="text-muted small mb-2" th:text="${user.email}">mail@example.com</p>
+                    <p class="text-muted small mb-0">
+                        Üyelik tarihi:
+                        <span th:text="${#temporals.format(user.createdAt, 'dd.MM.yyyy')}">01.01.2024</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="row g-3">
+                <div class="col-sm-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <p class="text-muted mb-1 small">Favoriler</p>
+                            <p class="display-6 mb-0" th:text="${favoriteCount}">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <p class="text-muted mb-1 small">İzleme Listesi</p>
+                            <p class="display-6 mb-0" th:text="${watchlistCount}">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <p class="text-muted mb-1 small">Yorumlar</p>
+                            <p class="display-6 mb-0" th:text="${hasReviews} ? '✓' : '0'">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h2 class="h6 mb-2">Hızlı Erişim</h2>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-outline-primary btn-sm" th:href="@{/favorites}">Favorilerim</a>
+                    <a class="btn btn-outline-primary btn-sm" th:href="@{/watchlist}">İzleme Listem</a>
+                    <a class="btn btn-outline-secondary btn-sm" th:href="@{/contents}">Tüm İçerikler</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

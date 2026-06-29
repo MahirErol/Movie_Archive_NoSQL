@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head('Admin - Sezon Formu')"></head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main class="container my-4" th:object="${seasonDto}">
+    <h1 class="h5 mb-3">Yeni Sezon Ekle</h1>
+
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label" for="seasonNumber">Sezon Numarası</label>
+            <input id="seasonNumber" type="number" th:field="*{seasonNumber}" class="form-control">
+            <div class="text-danger small" th:if="${#fields.hasErrors('seasonNumber')}"
+                 th:errors="*{seasonNumber}"></div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a th:href="@{'/admin/seasons/content/' + ${seasonDto.contentId}}"
+               class="btn btn-outline-secondary">Geri</a>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+    </form>
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+

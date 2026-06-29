@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Admin Panel')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container my-4">
+    <h1 class="h4 mb-4">Admin Paneli</h1>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <p class="text-muted small mb-1">Toplam Kullanıcı</p>
+                    <p class="display-6 mb-0" th:text="${totalUsers}">0</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <p class="text-muted small mb-1">Toplam İçerik</p>
+                    <p class="display-6 mb-0" th:text="${totalContents}">0</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <p class="text-muted small mb-1">Toplam Yorum</p>
+                    <p class="display-6 mb-0" th:text="${totalReviews}">0</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <p class="text-muted small mb-1">Film / Dizi</p>
+                    <p class="mb-0">
+                        <span class="fw-semibold" th:text="${totalMovies}">0</span>
+                        <span class="text-muted">film</span> /
+                        <span class="fw-semibold" th:text="${totalSeries}">0</span>
+                        <span class="text-muted">dizi</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-3" >
+            <a th:href="@{/admin/contents/create}" class="text-decoration-none">
+                <div class="card shadow-sm h-100 border-primary">
+                    <div class="card-body text-center">
+                        <h2 class="h6 mb-1 text-primary">🎬 Film/Dizi Ekle</h2>
+                        <p class="text-muted small mb-0">Yeni içerik ekle</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3" >
+            <a th:href="@{/admin/contents}" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h2 class="h6 mb-1">İçerikler</h2>
+                        <p class="text-muted small mb-0">Listele / Düzenle</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a th:href="@{/admin/genres}" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h2 class="h6 mb-1">Türler</h2>
+                        <p class="text-muted small mb-0">Tür yönetimi</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a th:href="@{/admin/users}" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h2 class="h6 mb-1">Kullanıcılar</h2>
+                        <p class="text-muted small mb-0">Kullanıcı listesi</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mt-3">
+            <a th:href="@{/admin/reviews}" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h2 class="h6 mb-1">Yorumlar</h2>
+                        <p class="text-muted small mb-0">Yorum yönetimi</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

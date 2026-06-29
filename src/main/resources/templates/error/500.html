@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Sunucu Hatası')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container text-center my-5">
+    <h1 class="display-4 mb-3">500</h1>
+    <p class="lead mb-3">Beklenmeyen bir hata oluştu.</p>
+    <p class="text-muted mb-4" th:text="${message}">
+        Lütfen daha sonra tekrar deneyin.
+    </p>
+    <a th:href="@{/}" class="btn btn-primary">Ana Sayfaya Dön</a>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

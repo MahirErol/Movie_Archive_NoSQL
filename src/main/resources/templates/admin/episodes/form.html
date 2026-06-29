@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head('Admin - Bölüm Formu')"></head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main class="container my-4" th:object="${episodeDto}">
+    <h1 class="h5 mb-3" th:text="*{id} != null ? 'Bölüm Düzenle' : 'Yeni Bölüm Ekle'">Bölüm Formu</h1>
+
+    <form method="post">
+        <input type="hidden" th:field="*{id}" th:if="*{id != null}">
+        <input type="hidden" th:field="*{seasonId}">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label" for="episodeNumber">Bölüm No</label>
+                <input id="episodeNumber" type="number" th:field="*{episodeNumber}" class="form-control">
+                <div class="text-danger small" th:if="${#fields.hasErrors('episodeNumber')}"
+                     th:errors="*{episodeNumber}"></div>
+            </div>
+            <div class="col-md-9">
+                <label class="form-label" for="title">Başlık</label>
+                <input id="title" type="text" th:field="*{title}" class="form-control">
+                <div class="text-danger small" th:if="${#fields.hasErrors('title')}"
+                     th:errors="*{title}"></div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="duration">Süre (dk)</label>
+                <input id="duration" type="number" th:field="*{duration}" class="form-control">
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a th:href="@{'/admin/episodes/season/' + ${episodeDto.seasonId}}"
+               class="btn btn-outline-secondary">Geri</a>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+    </form>
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+

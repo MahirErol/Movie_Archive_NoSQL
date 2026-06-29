@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Admin - İçerikler')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0">İçerik Yönetimi</h1>
+        <a th:href="@{/admin/contents/create}" class="btn btn-primary btn-sm">Yeni İçerik Ekle</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Başlık</th>
+                <th>Tür</th>
+                <th>Yıl</th>
+                <th>IMDB</th>
+                <th class="text-end">İşlemler</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="content : ${contents}">
+                <td th:text="${content.id}">1</td>
+                <td th:text="${content.title}">Başlık</td>
+                <td th:text="${content.type}">MOVIE</td>
+                <td th:text="${content.releaseYear}">2024</td>
+                <td th:text="${content.imdbScore}">8.0</td>
+                <td class="text-end">
+                    <a th:href="@{'/admin/contents/edit/' + ${content.id}}"
+                       class="btn btn-sm btn-outline-secondary me-1">Düzenle</a>
+                    <form th:action="@{'/admin/contents/delete/' + ${content.id}}"
+                          method="post" class="d-inline"
+                          onsubmit="return confirm('Bu içeriği silmek istediğinize emin misiniz?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(contents)}">
+                <td colspan="6" class="text-muted text-center">
+                    Henüz kayıtlı içerik bulunmuyor.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+

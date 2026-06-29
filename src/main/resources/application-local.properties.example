@@ -1,0 +1,12 @@
+# Bu dosyayı kopyalayıp adını "application-local.properties" yapın (aynı klasörde).
+# Alternatif: IntelliJ Run -> Environment variables -> MONGODB_URI=...
+#
+# Atlas'ta "Connect" ekranındaki URI salt okunur olabilir — TAMAMINI kopyala, buraya yapıştır.
+# Veritabanı adı URI'de yoksa aşağıdaki ikinci satır yeterli (URL'yi elle kesmene gerek kalmaz).
+#
+# Örnek A — URI içinde db adı:
+# spring.data.mongodb.uri=mongodb+srv://KULLANICI:SIFRE@cluster0.xxxxx.mongodb.net/moviesystem?retryWrites=true&w=majority
+#
+# Örnek B — Atlas'ın verdiği satırı OLDUĞU GİBİ yapıştır (/ ve ? arasında db adı yoksa):
+spring.data.mongodb.uri=mongodb+srv://KULLANICI:SIFRE@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+spring.data.mongodb.database=moviesystem

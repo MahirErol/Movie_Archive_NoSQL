@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head('Admin - Tür Formu')"></head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main class="container my-4" th:object="${genreDto}">
+    <h1 class="h4 mb-3" th:text="*{id} != null ? 'Tür Düzenle' : 'Yeni Tür Ekle'">Tür Formu</h1>
+
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label" for="name">Tür Adı</label>
+            <input id="name" type="text" th:field="*{name}" class="form-control">
+            <div class="text-danger small" th:if="${#fields.hasErrors('name')}"
+                 th:errors="*{name}"></div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a th:href="@{/admin/genres}" class="btn btn-outline-secondary">Geri</a>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+    </form>
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+

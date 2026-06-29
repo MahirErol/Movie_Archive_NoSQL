@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head('Admin - Yorumlar')"></head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main class="container my-4">
+    <h1 class="h4 mb-3">Yorum Yönetimi</h1>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Kullanıcı</th>
+                <th>İçerik</th>
+                <th>Puan</th>
+                <th>Yorum</th>
+                <th class="text-end">İşlemler</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="review : ${reviews}">
+                <td th:text="${review.id}">1</td>
+                <td th:text="${review.user != null ? review.user.username : '-'}">kullanici</td>
+                <td th:text="${review.content != null ? review.content.title : '-'}">Başlık</td>
+                <td th:text="${review.rating}">8</td>
+                <td th:text="${#strings.abbreviate(review.comment, 60)}">Yorum</td>
+                <td class="text-end">
+                    <form th:action="@{'/admin/reviews/delete/' + ${review.id}}" method="post"
+                          class="d-inline"
+                          onsubmit="return confirm('Bu yorumu silmek istediğinize emin misiniz?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(reviews)}">
+                <td colspan="6" class="text-muted text-center">
+                    Henüz yorum bulunmuyor.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+

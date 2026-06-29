@@ -1,0 +1,5 @@
+/target/
+/.idea/
+*.iml
+src/main/resources/application-local.properties
+_rapor_kaynak_metin.txt
